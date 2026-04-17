@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>逃出惊魂夜系列图鉴</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        body {
+            background: #121424;
+            color: #e6e6e6;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(70, 30, 120, 0.2) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(30, 60, 120, 0.2) 0%, transparent 20%);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .header h1 {
+            /* 1. 基础设置 */
+            font-size: 38px;
+            font-weight: 900;
+            /* 加粗字体，增强金属质感 */
+            text-transform: uppercase;
+
+            /* 2. 核心：银白金属质感渐变 */
+            /* 通过多层灰色与白色的渐变，模拟金属表面的反光效果 */
+            background: linear-gradient(110deg,
+                    #4a4a4a 15%,
+                    /* 深灰：金属暗部 */
+                    #e0e0e0 30%,
+                    /* 浅灰：过渡区域 */
+                    #ffffff 40%,
+                    /* 纯白：高光核心 */
+                    #f5f5f5 50%,
+                    /* 亮白：高光延续 */
+                    #c0c0c0 60%,
+                    /* 银灰：反光区域 */
+                    #4a4a4a 75%
+                    /* 深灰：金属暗部收尾 */
+                );
+            background-size: 200% auto;
+            /* 背景放大，为流动效果做准备 */
+
+            /* 3. 裁剪到文字 */
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            /* 文字颜色透明，显示背景渐变 */
+
+            /* 4. 阴影：增加金属立体感与光泽 */
+            text-shadow:
+                0 2px 4px rgba(0, 0, 0, 0.2),
+                /* 轻微投影 */
+                0 0 10px rgba(255, 255, 255, 0.3);
+            /* 白色柔光 */
+
+            /* 5. 动画：液态金属流动效果 */
+            animation: liquid-shine 3s ease-in-out infinite;
+        }
+
+        @keyframes liquid-shine {
+            0% {
+                background-position: 0% center;
+                /* 起始位置 */
+            }
+
+            50% {
+                background-position: 100% center;
+                /* 中间位置，高光划过 */
+            }
+
+            100% {
+                background-position: 0% center;
+                /* 回到起始位置 */
+            }
+        }
+
+        .header p {
+            color: #aaa;
+            font-size: 16px;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .tab {
+            padding: 10px 22px;
+            background: #1b1e32;
+            border: 2px solid #333856;
+            border-radius: 8px;
+            color: #ccc;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 15px;
+        }
+
+        .tab:hover,
+        .tab.active {
+            border-color: #04de5b;
+            color: #fff;
+            background: #251a38;
+            box-shadow: 0 0 10px #0d5e2d;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: #1b1e32;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 2px solid #2a2f4a;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: #009407;
+            box-shadow: 0 0 18px #86ec8b;
+        }
+
+        .card-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-info {
+            padding: 16px;
+        }
+
+        .card-name {
+            font-size: 19px;
+            color: #fff;
+            margin-bottom: 6px;
+        }
+
+        .card-desc {
+            font-size: 14px;
+            color: #aaa;
+            line-height: 1.45;
+        }
+
+        .content {
+            display: none;
+        }
+
+        .content.active {
+            display: block;
+        }
+
+        /* 新增纵向布局样式 */
+        .vertical-list {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .vertical-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: #1b1e32;
+            border-radius: 14px;
+            border: 2px solid #2a2f4a;
+            padding: 16px;
+            transition: 0.3s;
+        }
+
+        .vertical-item:hover {
+            border-color: #009407;
+            box-shadow: 0 0 18px #86ec8b;
+        }
+
+        .vertical-img {
+            width: 180px;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+
+        .vertical-img2 {
+            width: 180px;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+
+        .vertical-info {
+            flex: 1;
+        }
+
+        /* --- 窄屏适配增强 (Responsive Enhancements) --- */
+        @media (max-width: 768px) {
+
+            /* 1. 容器与内边距优化 */
+            .container {
+                padding: 10px;
+                /* 减少侧边留白，充分利用屏幕 */
+                max-width: 100%;
+                /* 确保全宽 */
+            }
+
+            /* 2. 顶部标题与介绍 */
+            .header h1 {
+                font-size: 28px;
+                /* 适配小屏大标题 */
+                line-height: 1.2;
+            }
+
+            .header p {
+                font-size: 14px;
+                /* 简介文字稍小 */
+            }
+
+            /* 3. 选项卡 (Tabs) 垂直堆叠 */
+            /* 防止标签过多时在手机上换行错乱，改为垂直排列 */
+            .tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .tab {
+                width: 80%;
+                /* 占据大部分宽度 */
+                text-align: center;
+                margin: 4px 0;
+                /* 上下间距 */
+                padding: 12px;
+                /* 增大点击热区，方便手指点击 */
+                font-size: 16px;
+            }
+
+            /* 4. 通用卡片网格适配 */
+            /* 所有使用 .grid 类的地方（角色、物品、地图） */
+            .grid {
+                grid-template-columns: 1fr;
+                /* 强制单列显示，避免图片过小 */
+                gap: 16px;
+                /* 减小卡片间隙 */
+            }
+
+            .card {
+                border-radius: 10px;
+                /* 角度稍小更协调 */
+            }
+
+            .card-img {
+                height: 180px;
+                /* 统一图片高度，防止拉伸 */
+            }
+
+            .card-info {
+                padding: 12px;
+            }
+
+            .card-name {
+                font-size: 16px;
+                /* 名称字号适中 */
+            }
+
+            .card-desc {
+                font-size: 13px;
+                /* 描述文字稍小，保证可读性 */
+            }
+
+            /* 5. 纵向图鉴 (Vertical Stories) 优化 */
+            /* 确保图片在窄屏下不会溢出 */
+            .vertical-img2 {
+                width: 100% !important;
+                /* 图片宽度自适应 */
+                height: auto !important;
+                /* 保持比例 */
+                max-height: 200px;
+                object-fit: contain;
+                /* 包含图片，不裁剪 */
+            }
+
+            .vertical-info {
+                padding: 10px 0;
+            }
+
+            .vertical-subtitle {
+                font-size: 14px;
+                color: #999;
+            }
+
+            /* 6. 超燃竞技场 (Arena) 适配 */
+            /* 竞技场卡片在手机上改为单列或双列 */
+            .arena-grid {
+                grid-template-columns: repeat(2, 1fr);
+                /* 手机上每行2个 */
+                gap: 12px;
+            }
+
+            .arena-card {
+                border-width: 1.5px;
+                /* 边框稍细 */
+            }
+
+            .arena-img {
+                height: 120px;
+                /* 缩小图片高度 */
+            }
+
+            .arena-name {
+                font-size: 15px;
+            }
+
+            /* 7. 版权信息 */
+            .copyright-top {
+                font-size: 12px;
+                padding: 8px;
+            }
+        }
+
+        /* 额外：针对极小屏幕 (如 iPhone 5/SE) 的微调 */
+        @media (max-width: 375px) {
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .arena-grid {
+                grid-template-columns: 1fr;
+                /* 极小屏下竞技场也变为单列 */
+            }
+
+            .tab {
+                font-size: 15px;
+                padding: 10px;
+            }
+        }
+
+        /* 顶部版权样式 */
+        .copyright-top {
+            text-align: center;
+            padding: 10px 0;
+            color: #888;
+            font-size: 14px;
+        }
+
+        .copyright a {
+            color: #04de5b;
+            text-decoration: none;
+        }
+
+        .copyright a:hover {
+            color: #86ec8b;
+            text-shadow: 0 0 8px #0d5e2d;
+        }
+
+        /* --- 超燃竞技场样式 --- */
+        .content#arena {
+            background: linear-gradient(135deg, #1a0f2c 0%, #0f121a 100%);
+            border-radius: 16px;
+            padding: 20px;
+            border: 2px solid #8b00ff;
+            box-shadow: 0 0 20px rgba(139, 0, 255, 0.3);
+        }
+
+        .arena-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 24px;
+            margin-top: 20px;
+        }
+
+        .arena-card {
+            background: #2a1f40;
+            border: 2px solid #c700ff;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .arena-card:hover {
+            transform: scale(1.03);
+            border-color: #ff00c8;
+            box-shadow: 0 0 25px rgba(255, 0, 200, 0.4);
+        }
+
+        .arena-img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-bottom: 2px solid #ff00c8;
+        }
+
+        .arena-info {
+            padding: 14px;
+            text-align: center;
+        }
+
+        .arena-name {
+            font-size: 18px;
+            color: #fff;
+            margin-bottom: 6px;
+            font-weight: bold;
+            text-shadow: 0 0 5px #ff00c8;
+        }
+
+        .arena-desc {
+            font-size: 13px;
+            color: #ddd;
+            line-height: 1.5;
+        }
+
+        /* --- 导航按钮独立颜色系统 --- */
+        /* 默认状态 */
+        .tab {
+            /* 保持你原有的样式不变 */
+            padding: 10px 22px;
+            background: #1b1e32;
+            border: 2px solid #333856;
+            border-radius: 8px;
+            color: #ccc;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 15px;
+            /* 新增：相对定位以便伪元素定位 */
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 利用伪元素实现多彩描边（防止边框抖动） */
+        .tab::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            /* 与border-width对应 */
+            border-radius: 10px;
+            /* 略大于背景圆角以显示出来 */
+            opacity: 0;
+            transition: 0.3s;
+            z-index: -1;
+            border: 2px solid transparent;
+            /* 预留边框位置 */
+        }
+
+        /* 悬停/激活状态 */
+        .tab:hover::before,
+        .tab.active::before {
+            opacity: 1;
+        }
+
+        /* 1. 追捕者 (角色 - 红色系) */
+        .tab[data-color="role"]::before {
+            border-color: #2daf3a7e;
+            box-shadow: 0 0 10px #35d044ef;
+        }
+
+        .tab[data-color="role"].active {
+            color: #fff;
+        }
+
+        /* 2. 逃生者 (支援 - 青色系) */
+        .tab[data-color="survivor"]::before {
+            border-color: #2ffff8;
+            box-shadow: 0 0 10px #208fff;
+        }
+
+        .tab[data-color="survivor"].active {
+            color: #fff;
+        }
+
+        /* 3. 寻宝队 (物品 - 金色系) */
+        .tab[data-color="item"]::before {
+            border-color: #f8ff24;
+            box-shadow: 0 0 10px #f8ff2480;
+        }
+
+        .tab[data-color="item"].active {
+            color: #fff;
+        }
+
+        /* 4. 地图 (环境 - 蓝色系) */
+        .tab[data-color="map"]::before {
+            border-color: #ff5ba0;
+            box-shadow: 0 0 10px #ff5b9f82;
+        }
+
+        .tab[data-color="map"].active {
+            color: #fff;
+        }
+
+        /* 5. 追捕者的故事 (剧情 - 紫色系) */
+        .tab[data-color="vertical"]::before {
+            border-color: #ffffff;
+            box-shadow: 0 0 10px #8d8d8d;
+        }
+
+        .tab[data-color="vertical"].active {
+            color: #fff;
+        }
+
+        /* 6. 超燃竞技场 (活动 - 橙色系) */
+        .tab[data-color="arena"]::before {
+            border-color: #ab0fff;
+            box-shadow: 0 0 10px #cd70ff;
+        }
+
+        .tab[data-color="arena"].active {
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- 顶部版权标识 -->
+        <div class="copyright-top">©2026 冬日暖阳 1050487794@qq.com 版权所有 | 仅限游戏交流 禁止商用</div>
+        <div class="header">
+            <h1>热门系列图鉴</h1>
+            <p>逃出惊魂夜 | 惊魂寻宝队 | 惊魂夜系列地图 | 超燃竞技场 全收录</p>
+        </div>
+        <!-- 新增纵向图鉴标签 -->
+        <div class="tabs">
+            <div class="tab active" data-color="role" onclick="showTab('role')">追捕者</div>
+            <div class="tab" data-color="survivor" onclick="showTab('survivor')">逃生者</div>
+            <div class="tab" data-color="item" onclick="showTab('item')">寻宝队</div>
+            <div class="tab" data-color="map" onclick="showTab('map')">地图</div>
+            <div class="tab" data-color="vertical" onclick="showTab('vertical')">追捕者的故事</div>
+            <div class="tab" data-color="arena" onclick="showTab('arena')">超燃竞技场</div>
+        </div>
+        <!-- 追捕者 -->
+        <div class="content active" id="role">
+            <div class="grid">
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/ZBZ/yn_sdl.png" alt="哑女——斯黛拉">
+                    <div class="card-info">
+                        <div class="card-name">哑女——斯黛拉</div>
+                        <div class="card-desc">发射幽冥飞爪，命中逃生者后将逃生者拉向自己。。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/ZBZ/fx_mb.png" alt="疯象——莫比">
+                    <div class="card-info">
+                        <div class="card-name">疯象——莫比</div>
+                        <div class="card-desc">可在场内的所有柜子自由穿梭。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/ZBZ/xc_ab.png" alt="怨灵小丑——阿巴">
+                    <div class="card-info">
+                        <div class="card-name">怨灵小丑——阿巴</div>
+                        <div class="card-desc">使用独轮车进行快速位移，也可使用独轮车拿刀升级。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/ZBZ/mj_al.png" alt="魔警——艾琳">
+                    <div class="card-info">
+                        <div class="card-name">魔警——艾琳</div>
+                        <div class="card-desc">可释放出幽灵猎犬撕咬逃生者，咬中后可使用猎犬突袭无视障碍物飞到逃生者身边。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/ZBZ/ks_lmd.png" alt="困兽——雷蒙德">
+                    <div class="card-info">
+                        <div class="card-name">困兽——雷蒙德</div>
+                        <div class="card-desc">跟踪被标记的逃生者可积攒能量，能量积攒足够可释放野兽出笼。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/ZBZ/ms_pj.png" alt="冥蛇——佩姬">
+                    <div class="card-info">
+                        <div class="card-name">冥蛇——佩姬</div>
+                        <div class="card-desc">可远程发射忏悔之火，命中逃生者叠加一层，满3层造成1点伤害。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/ZBZ/hs_hs.png" alt="丧心护士——海瑟">
+                    <div class="card-info">
+                        <div class="card-name">丧心护士——海瑟</div>
+                        <div class="card-desc">拥有痛楚领域分身，若释放痛楚领域前拿刀本体刀可使用降临，本体瞬移至分身处并可使用飞针。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/ZBZ/js_lw.png" alt="血衣教师——礼温">
+                    <div class="card-info">
+                        <div class="card-name">血衣教师——礼温</div>
+                        <div class="card-desc">
+                            使用血月潮汐吸收附近逃生者能量，吸满后血月潮汐变为负月飞升，起飞后则可俯冲，积累命中4次后可开启猩红日蚀，猩红日蚀期间俯冲结束后不会落地。特殊：若在被学生会长挑衅期间命中，则直接刷新大招猩红日蚀的冷却。
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/ZBZ/yz_fdy.png" alt="影爪——梵蒂娅">
+                    <div class="card-info">
+                        <div class="card-name">影爪——梵蒂娅</div>
+                        <div class="card-desc">
+                            游戏开始后，技能：我是猫开始自动积攒能量，梵蒂娅拥有讯影索，可将自己拉向被讯影索钩中的地方。期间可再次点击讯影索变为掠影，可提前结束起飞。当技能{我是猫能量满后可化身为小猫，期间逃生者全部为高亮显示，并且梵蒂娅也拥有了爬墙能力，当小猫处于悬停状态时可触发影袭，将自己发射出去，命中逃生者造成1点伤害。特殊：若没有逃生者注意梵蒂娅，则隐藏红光显示。
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/ZBZ/zxs_tls.png" alt="转校生——桃乐丝">
+                    <div class="card-info">
+                        <div class="card-name">转校生——桃乐丝</div>
+                        <div class="card-desc">
+                            可释放兔子小姐看守蒸汽炉或爆米花大炮，同时兔子小姐与本体刀同步。当兔子小姐被派遣后，可释放梦醒时分或返眠。梦醒时分；将自己向兔子小姐方向无视障碍物位移，期间可提前结束位移。结束后自身将悬浮可略过低矮障碍物。返眠：收回兔子小姐，回收完毕后也会触发悬浮状态。
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/ZBZ/hznl_bld.png" alt="画中女郎——贝琳达">
+                    <div class="card-info">
+                        <div class="card-name">画中女郎——贝琳达</div>
+                        <div class="card-desc">
+                            画中女郎贝琳达于2026暑假前加入逃出惊魂夜。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- 逃生者 -->
+        <div class="content" id="survivor">
+            <div class="grid">
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/TSZ/kg_lxs.png" alt="矿工——卢修斯">
+                    <div class="card-info">
+                        <div class="card-name">矿工——卢修斯</div>
+                        <div class="card-desc">拥有铁铲，填充蒸汽炉时自动充能，充能完成后可释放一大段蒸汽炉进度。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/TSZ/ys_sjs.png" alt="医生——桑吉斯">
+                    <div class="card-info">
+                        <div class="card-name">医生——桑吉斯</div>
+                        <div class="card-desc">拥有医疗包，可更快治疗队友。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/TSZ/sb_tl.png" alt="士兵——托兰">
+                    <div class="card-info">
+                        <div class="card-name">士兵——托兰</div>
+                        <div class="card-desc">持有烟雾罐，释放烟雾后，在烟雾中的逃生者会有短暂隐身效果。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/TSZ/lr_ht.png" alt="猎人——亨特">
+                    <div class="card-info">
+                        <div class="card-name">猎人——亨特</div>
+                        <div class="card-desc">拥有猎枪与捕兽夹。若追捕者踩中捕兽夹会造成减速，并且猎人可立马补枪。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/TSZ/gz_dlxy.png" alt="贵族——多萝西娅">
+                    <div class="card-info">
+                        <div class="card-name">贵族——多萝西娅</div>
+                        <div class="card-desc">拥有替身能力，使用替身时会短暂隐身，若被队友救起，可向队友悬赏金币，拥有金币的队友也可使用替身。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/TSZ/wn_lls.png" alt="舞女——莉莉丝">
+                    <div class="card-info">
+                        <div class="card-name">舞女——莉莉丝</div>
+                        <div class="card-desc">拥有闪避能力，若成功闪避，则返还闪避次数。同时拥有被动借力发力，闪避时加速交互速度。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/TSZ/xss_mdy.png" alt="驯兽师——美狄亚">
+                    <div class="card-info">
+                        <div class="card-name">驯兽师——美狄亚</div>
+                        <div class="card-desc">拥有滚动能力，滚动命中追捕者可造成击退与眩晕，若此时追捕者扛起队友，则可直接救下。若队友已上挂，救下后会给予该上挂队友一段加速效果。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/TSZ/mss_kll.png" alt="魔术师——克莱蕾">
+                    <div class="card-info">
+                        <div class="card-name">魔术师——克莱蕾</div>
+                        <div class="card-desc">拥有回到过去，使用技能留下一个虚影，再次使用技能则回到虚影位置与当时状态，若满血使用，1点血回溯，则直接回到满血状态。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/TSZ/gj_lad.png" alt="管家——劳埃德">
+                    <div class="card-info">
+                        <div class="card-name">管家——劳埃德</div>
+                        <div class="card-desc">可远程释放一段幽魂追踪，命中后将队友拉到自己头顶，队友若为倒地状态则开始治疗，同时可选中一名队友，命中该队友治疗、冷却减半。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/TSZ/bps_s.png" alt="爆破师——苏">
+                    <div class="card-info">
+                        <div class="card-name">爆破师——苏</div>
+                        <div class="card-desc">可扔出炸弹后手动引爆，若爆炸击中追捕者，则造成击退与眩晕。若此时追捕者扛起队友，则可直接救下。炸弹可被冥蛇忏悔之火引爆。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/TSZ/bt_ml.png" alt="报童——米隆">
+                    <div class="card-info">
+                        <div class="card-name">报童——米隆</div>
+                        <div class="card-desc">手持相机，拍摄追捕者6张照片后拥有兴奋一铲。使用兴奋一铲可提升蒸汽炉进度。拍满6张照片时同时也会减速追捕者。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/TSZ/kxj_ywd.png" alt="科学家——伊万德">
+                    <div class="card-info">
+                        <div class="card-name">科学家——伊万德</div>
+                        <div class="card-desc">可将视角切换至队友，同时不影响填充蒸汽炉，若追捕者在被观察的队友附近交互，可积攒能量。能量可用于超级校准或释放一个可减速追捕者的幻影。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/TSZ/sg_yw.png" alt="水鬼——伊文">
+                    <div class="card-info">
+                        <div class="card-name">水鬼——伊文</div>
+                        <div class="card-desc">
+                            使用鱼叉可创造一个联通柜子的甬道，所有角色可使用甬道，当水鬼离开甬道后拥有滑行能力，并且在此期间可免疫一次致命伤，同时可发射鱼叉，鱼叉命中追捕后造成击退，若碰到障碍物则将额外造成额外眩晕。若此时追捕者扛起队友，则可直接救下。注：其他逃生者钻甬道的速度慢于水鬼和追捕者，若在甬道内被追上，出柜后则造成逃生者眩晕。
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/TSZ/hq_wgn.png" alt="黑拳——瓦格纳">
+                    <div class="card-info">
+                        <div class="card-name">黑拳——瓦格纳</div>
+                        <div class="card-desc">拥有拳套可为自身和队友抵挡一次致命伤，成功格挡3次后激活撼地猛击，若此时追捕者扛起队友，则可直接救下并使追捕者眩晕。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/TSZ/cz_glp.png" alt="船长——歌萝佩">
+                    <div class="card-info">
+                        <div class="card-name">船长——歌萝佩</div>
+                        <div class="card-desc">
+                            使用醍醐掠海可召唤海浪将追捕者击退，若碰到障碍物则将额外造成额外眩晕，若此时追捕者扛起队友，则可直接救下并使追捕者眩晕。还可使用海妖残骸，使用后召唤海妖号，一次性救下3名队友与自己，可提前下船，若船装上障碍物则全船逃生造成眩晕，治疗中的逃生则中断治疗。
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/TSZ/zj_lc.png" alt="主教——蓝慈">
+                    <div class="card-info">
+                        <div class="card-name">主教——蓝慈</div>
+                        <div class="card-desc">
+                            可制造一个雾月奇点，奇点外看不见内部，但可看到外部。奇点内的追捕者将会收到重力的影响，追捕者下落则会造成重摔造成眩晕。若使用月陨，则奇点将会由外向内塌缩，此时会将所有人向中心方向甩出，追捕者在内则必触发重摔。，每次造成重摔后获取1点雾月权能，集齐4点可释放大型月陨，范围内逃生者血量归零不会倒地，并在技能结束后恢复为1点血量，此时主教为无敌状态，若本局主教淘汰，会在原地留下权杖道具，拾取后可释放一次弱月陨。注：大型月陨每局只能释放一次。
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/TSZ/lm_x.png" alt="灵媒——羲">
+                    <div class="card-info">
+                        <div class="card-name">灵媒——羲</div>
+                        <div class="card-desc">
+                            使用预兆晶球抽取卡牌，预兆晶球可抵挡一次致命伤。若预言失败2次，则会出现天雷劈向灵媒。天雷伤害随失败次数增加。卡牌：海市蜃楼：选定一个队友召唤并操控队友分身，需牵制追捕者10秒或被追捕消灭分身，分身可替抗一刀。饮鸩止渴：给予指定队友1点虚生命，持续30秒，可对倒地队友使用，拥有该卡牌的队友当条命治疗加速，需要再1分钟内治疗一次持有该卡牌的队友。无薪幻火：只能对正在填充蒸汽炉的队友使用。，使用后召唤一个黄金虚影和修，若该蒸汽炉停修，虚影还会持续1分钟，需要在1分钟内填充好该蒸汽炉。焚灭天雷；需要5点风评后才可抽取，长按选点，延迟后召唤天雷，对范围内追捕者造成麻痹与眩晕，在水中追捕者可被共享该效果，若此时追捕者扛起队友，则可直接救下。需要命中追捕才能增加风评。每次占卜失败累计2次就会触发天雷。
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/TSZ/xshz_yll.png" alt="学生会长——伊拉拉">
+                    <div class="card-info">
+                        <div class="card-name">学生会长——伊拉拉</div>
+                        <div class="card-desc">
+                            优等生形态：伪装成任意队友的样子，近距离监视追捕者自动攒观察值。观察值足够后释放小报告，给追捕上黑羊效应并强制切到坏孩子形态。坏孩子形态：技能为博弈游戏，在黑羊效应下挑衅；限时内未被击中时全队移速和交互加速；被击中后该追捕技能冷却减短、伤害提升。牵制胶带：投掷胶带，逆时针绕追捕转圈能快速叠加缠绕进度；缠绕层数越高，追捕减速越狠。注：博弈游戏挑衅期间，被血衣教师礼温打中，则直接刷新血衣教师礼温的大招。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- 寻宝队 -->
+        <div class="content" id="item">
+            <div class="grid">
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/XBD/wd.png" alt="伪蛋">
+                    <div class="card-info">
+                        <div class="card-name">伪蛋</div>
+                        <div class="card-desc">伪装成队友、自己，黑蛋真身；手电筒照现形；偷袭和近战。变种：粑粑伪蛋、泡芙/小黄/毛哆哆伪蛋。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/XBD/kld.png" alt="傀儡蛋">
+                    <div class="card-info">
+                        <div class="card-name">傀儡蛋</div>
+                        <div class="card-desc">背对你才动，面向它就定住；背后偷袭。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/XBD/xyl.png" alt="小幽灵">
+                    <div class="card-info">
+                        <div class="card-name">小幽灵</div>
+                        <div class="card-desc">近身后喷毒雾；绕后可举起当武器帮你打。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/XBD/gzz.png" alt="骨蜘蛛">
+                    <div class="card-info">
+                        <div class="card-name">骨蜘蛛</div>
+                        <div class="card-desc">挂天花板或角落，动画预警；攻速慢。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/XBD/ttm.png" alt="偷偷猫">
+                    <div class="card-info">
+                        <div class="card-name">偷偷猫</div>
+                        <div class="card-desc">无攻击，专偷你最贵宝物；移速极快。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/XBD/bxg.png" alt="宝箱怪">
+                    <div class="card-info">
+                        <div class="card-name">宝箱怪</div>
+                        <div class="card-desc">伪装金色宝箱；扫描无名字且地图上无宝箱标识。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/XBD/eh.png" alt="饿虎">
+                    <div class="card-info">
+                        <div class="card-name">饿虎</div>
+                        <div class="card-desc">伪装虎皮地毯；踩/久站/攻击触发。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/XBD/ssyl.png" alt="双生怨灵">
+                    <div class="card-info">
+                        <div class="card-name">双生怨灵</div>
+                        <div class="card-desc">闪现3次，前3次不攻击，第4次追击；姐妹夹击,需打退2次才算击杀。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/XBD/dtqs.png" alt="断头骑士">
+                    <div class="card-info">
+                        <div class="card-name">断头骑士</div>
+                        <div class="card-desc">站桩；被国王猫召唤或随机刷,通常不主动攻击。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/XBD/gwm.png" alt="国王猫">
+                    <div class="card-info">
+                        <div class="card-name">国王猫</div>
+                        <div class="card-desc">强制拉视角、要跪拜；索要宝物,不给/给错就攻击，召唤断头骑士。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/XBD/mxzs.png" alt="墓穴之手">
+                    <div class="card-info">
+                        <div class="card-name">墓穴之手</div>
+                        <div class="card-desc">强制猜拳；赢给宝物，输给一巴掌和追击。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/XBD/zzg.png" alt="沼泽怪">
+                    <div class="card-info">
+                        <div class="card-name">沼泽怪</div>
+                        <div class="card-desc">听力极强，跑步或坠落会吸引；移速快。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/XBD/hznl.png" alt="画中女郎">
+                    <div class="card-info">
+                        <div class="card-name">画中女郎</div>
+                        <div class="card-desc">凝视任意发光油画>1秒触发一次共鸣，累计3次必唤醒；只锁定触发者。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/XBD/ryxn.png" alt="人鱼新娘">
+                    <div class="card-info">
+                        <div class="card-name">人鱼新娘</div>
+                        <div class="card-desc">水中/潮湿区域；远程水弹+近战，歌声将会吸引主动靠近，进度条满会变鱼。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/XBD/gdsxd.png" alt="果冻三兄弟">
+                    <div class="card-info">
+                        <div class="card-name">果冻三兄弟</div>
+                        <div class="card-desc">分裂、弹跳；黏人减速。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/XBD/qlhz.png" alt="敲锣猴子">
+                    <div class="card-info">
+                        <div class="card-name">敲锣猴子</div>
+                        <div class="card-desc">敲锣吸引其他怪物。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/XBD/hznl.png" alt="模特">
+                    <div class="card-info">
+                        <div class="card-name">模特</div>
+                        <div class="card-desc">伪装假人，强制拉你跳舞。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/XBD/bbx.png" alt="抱抱熊">
+                    <div class="card-info">
+                        <div class="card-name">抱抱熊</div>
+                        <div class="card-desc">可缝补，成功后获得抱抱熊玩偶，激活后怪物不会锁定该玩家。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/XBD/hdzy.png" alt="混沌之眼">
+                    <div class="card-info">
+                        <div class="card-name">混沌之眼</div>
+                        <div class="card-desc">每天14:00，超市正门对面、大广告牌正下方（空中悬浮）。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/XBD/hbd.png" alt="环保袋">
+                    <div class="card-info">
+                        <div class="card-name">环保袋</div>
+                        <div class="card-desc">初始半透明，靠近现形；戳一下变红,可能会糊在脸上。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/XBD/ns.png" alt="年兽">
+                    <div class="card-info">
+                        <div class="card-name">年兽</div>
+                        <div class="card-desc">饿虎变种，使用鞭炮即可击败。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/XBD/hattm.png" alt="花袄偷偷猫">
+                    <div class="card-info">
+                        <div class="card-name">花袄偷偷猫</div>
+                        <div class="card-desc">偷偷猫变种。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/XBD/ddg.png" alt="刀盾狗">
+                    <div class="card-info">
+                        <div class="card-name">刀盾狗</div>
+                        <div class="card-desc">当它触发战吼这个技能时，会大喊“我的刀盾”，并感染周围的怪物，使它们变成“汪汪队”一起围攻玩家，从而给玩家造成巨大的压力。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/XBD/hjm.png" alt="哈基米">
+                    <div class="card-info">
+                        <div class="card-name">哈基米</div>
+                        <div class="card-desc">给它一个抱抱，它会带你寻找隐藏的宝藏</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/XBD/tts.png" alt="吞吞兽">
+                    <div class="card-info">
+                        <div class="card-name">吞吞兽</div>
+                        <div class="card-desc">通常不会主动攻击，但是有概率会急眼发动攻击。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/XBD/xtqq.png" alt="熊兔气球">
+                    <div class="card-info">
+                        <div class="card-name">熊兔气球</div>
+                        <div class="card-desc">被它锁定后，如果玩家禁止不动则会被兔熊气球吊起，吊起时可被玩家攻击。如果一段时间未击破全部气球，则会将玩家放下，同时复活被击破的气球，以此类推。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- 地图 -->
+        <div class="content" id="map">
+            <div class="grid">
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/MAP/JHMXT.PNG" alt="惊魂马戏团">
+                    <div class="card-info">
+                        <div class="card-name">惊魂马戏团</div>
+                        <div class="card-desc">逃出惊魂夜首张地图。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/MAP/JHHCZ.PNG" alt="惊魂火车站">
+                    <div class="card-info">
+                        <div class="card-name">惊魂火车站</div>
+                        <div class="card-desc">唯一拥有3个逃生出口的地图</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/MAP/JHMT.PNG" alt="惊魂码头">
+                    <div class="card-info">
+                        <div class="card-name">惊魂码头</div>
+                        <div class="card-desc">第一张水陆两栖地图。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/MAP/WSLGB.PNG" alt="温斯洛古堡">
+                    <div class="card-info">
+                        <div class="card-name">温斯洛古堡</div>
+                        <div class="card-desc">寻宝队第一张地图。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="/EggyParty/MAP/HDLCS.PNG" alt="好蛋来超市">
+                    <div class="card-info">
+                        <div class="card-name">好蛋来超市</div>
+                        <div class="card-desc">寻宝队最大且最复杂的地图。</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- 新增：纵向图鉴页面（左图右文） -->
+        <div class="content" id="vertical">
+            <div class="vertical-list">
+                <!-- 追捕者-哑女 -->
+                <div class="vertical-item">
+                    <img class="vertical-img2" src="/EggyParty/ZBZ/yn_sdl.png" alt="哑女——斯黛拉">
+                    <div class="vertical-info">
+                        <div class="card-name">哑女——斯黛拉</div>
+                        <div class="vertical-subtitle">别名：哑巴娃娃 外号：无骨鸡爪代言人</div>
+                        <div class="card-desc">
+                            斯黛拉天生哑巴，因残疾被亲生父母抛弃在游乐园中。【父亲】将其“救下”，把她培养成游乐园的表演明星。斯黛拉每天在游乐园的花车上跳舞，她咿呀跳舞的样子楚楚可怜，游客们称她为“哑巴娃娃”。缺少关爱的斯黛拉极度渴望爱，【父亲】的关爱是她活下去的动力，却不知自己对父亲而言只是一个聚宝盆罢了。<br>
+                            当游客们对斯黛拉产生厌倦，【父亲】也逐渐冷落她。也许是因斯黛拉总关心被所有人欺负的小丑，也许是两人同为残疾，他们成了彼此最好的朋友。小丑送斯黛拉一个和自己一样的手办。后来，【父亲】带来新女儿【舞女】，万圣节游行中，舞女将斯黛拉推下花车。斯黛拉沙哑地哭喊却无人听见，后续花车从她身上碾过……<br>
+                            哑巴娃娃的哭喊淹没在人群的欢声笑语里，斯黛拉最喜欢的洋娃娃也被【舞女】撕碎。惊魂夜这天，绿雾附身到手办身上，被撕碎的四肢重新缝合，哑巴娃娃，回来了。<br>
+                            核心角色：舞女-莉莉丝 父亲
+                        </div>
+                    </div>
+                </div>
+                <!-- 追捕者-疯象 -->
+                <div class="vertical-item">
+                    <img class="vertical-img2" src="/EggyParty/ZBZ/fx_mb.png" alt="疯象——莫比">
+                    <div class="vertical-info">
+                        <div class="card-name">疯象——莫比</div>
+                        <div class="vertical-subtitle">别名：布偶大象 外号：柜子姐</div>
+                        <div class="card-desc">
+                            那只被压榨了一辈子的母象死了，也许是昨天死的，也许是前天死的，谁知道呢？<br>
+                            它的皮被做成了玩偶，牙被卖给了富商，它的毛被做成了鞭子，抽打着它的孩子。<br>
+                            当绿雾来袭，玩偶带着母象的意志复生……<br>
+                            核心角色：驯兽师-美狄娅 小象哆哆 园长 富商 医生-桑吉斯
+                        </div>
+                    </div>
+                </div>
+                <div class="vertical-list">
+                    <!-- 追捕者-怨灵小丑 -->
+                    <div class="vertical-item">
+                        <img class="vertical-img2" src="/EggyParty/ZBZ/xc_ab.png" alt="怨灵小丑——阿巴">
+                        <div class="vertical-info">
+                            <div class="card-name">怨灵小丑——阿巴</div>
+                            <div class="vertical-subtitle">别名：回魂小丑 外号：鬼火少年</div>
+                            <div class="card-desc">
+                                怨灵小丑的一生，似乎都是那个多余的孩子。他曾有完整的家庭，却在童年破碎。父母出于心善，藏匿了一个来自邻邦的逃兵。结果逃兵担心行迹暴露，当夜就让整个村庄的人闭了口。只有阿巴侥幸逃了出来，却从此再也无法欢笑。“你笑啊，你不笑怎么让观众开心呢？”在马戏团的员工中，只有这小丑怎么也学不会笑。观众不喜欢他，说他是多余的演员。【园长父亲】也不喜欢他，说他是多余的孩子。因为学不会笑，阿巴在马戏团中受尽了欺凌和侮辱。直到他遇见了人生中的那一束光。<br>
+                                第一次相遇，阿巴就听见了斯黛拉的心声。虽然这个可爱的女孩口中只能说出“阿巴”这个词语，却比这个马戏团中所有健全的人都善良。两个被世界所抛弃的人在地狱相会。<br>
+                                斯黛拉摔下花车的那天，阿巴正在趁着人群的欢呼声，用电锯锯断那只小象的笼子，这是他和斯黛拉商量好，唯一能为莫比做的事了。斯黛拉、阿巴、莫比、还有那个刚刚失去母亲的小象……他不希望小象重演莫比的命运。小象获得了自由去往了蛋仔岛，然而脱离阿巴保护的斯黛拉却永远看不到下一个春天的桃花。<br>
+                                莫比和斯黛拉的相继离去，彻底摧毁了阿巴的世界，接连的打击下，他竟然学会笑了！他骑着独轮车，兴奋地跳上钢丝，笑声回荡在整个马戏团。“小丑笑了！”在观众们的惊喜中，他掏出了那个被【舞女】撕碎的斯黛拉玩偶，骑着独轮车从钢丝上一跃而下。<br>
+                                小丑阿巴随斯黛拉离去后，他的玩具手偶也被视为不详的特征，压在马戏团里的箱子下。直到绿雾来袭……神秘的力量附身在了玩具手偶上，怨灵小丑，回魂了！他要报复自己和斯黛拉所受到的一切伤害。<br>
+                                核心角色：士兵-托兰 园长
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="vertical-list">
+                    <!-- 追捕者-魔警 -->
+                    <div class="vertical-item">
+                        <img class="vertical-img2" src="/EggyParty/ZBZ/mj_al.png" alt="魔警——艾琳">
+                        <div class="vertical-info">
+                            <div class="card-name">魔警——艾琳</div>
+                            <div class="vertical-subtitle">别名：飞天女警 外号：放狗女子</div>
+                            <div class="card-desc">
+                                艾琳出身贵族，年少时遭人绑架，失去一条腿与最爱的小狗薇拉。死里逃生后，她立下誓言——要成为执法者，守护绝命镇的正义。<br>
+                                在绝命镇的陈旧习俗中，女性被禁止成为警探、医生或军人。艾琳立志成为警探的决定，从一开始就招致全员反对<br>
+                                只因她是女性，所以在她决定成为警探的那天起，就注定了她的悲惨结局——一开始只是流言蜚语、谩骂、无端的恶意，甚至于心爱小狗的墓穴被挖开。然后是被家族除名、被一直信任的管家欺骗。<br>
+                                既然无依无靠，那她就孤身探案。她只身犯险，屡破【逃兵村庄案】【爆破骗保案】【连环失踪案】等悬案，终于就要获得警徽，成为绝命镇第一位女警探！“我是世上第一位女警探，却不会是最后一个！”<br>
+                                然而，她却在被颁发警徽的那天，被猎人和爆破师所属的组织报复致死，甚至在死后也不得安息，被搬弄是非的报童造谣为“魔警”，被愚昧的民众所唾弃。<br>
+                                直到绿雾来袭，这位人们用流言蜚语亲手塑造的“魔警”复活了。人们将亲眼看见，自己所塑造出的这位魔警，将施给他们什么样的惩罚！<br>
+                                核心角色：管家-劳埃德 猎人-亨特 贵族-多萝西娅 爆破师-苏 报童-米隆 困兽-雷蒙德
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="vertical-list">
+                    <!-- 追捕者-困兽 -->
+                    <div class="vertical-item">
+                        <img class="vertical-img2" src="/EggyParty/ZBZ/ks_lmd.png" alt="困兽——雷蒙德">
+                        <div class="vertical-info">
+                            <div class="card-name">困兽——雷蒙德</div>
+                            <div class="vertical-subtitle">别名：复仇之兽 外号：小奶狗</div>
+                            <div class="card-desc">
+                                雷蒙德出身于绝命镇的一个贫苦家庭，有个十分疼爱的妹妹佩姬。他们自幼没有感受过家庭的温暖，父母轻则呵斥，重则打骂，但每次雷蒙德都会将佩姬护在身下，哪怕遍体鳞伤，也从来不曾哭喊一声。他说他是哥哥，理应承担一切。<br>
+                                在雷蒙德对未来的畅想中，他会成为一名矿工，而妹妹佩姬会成为一名纺织工人。他们没有办法改变家族的命运，却能够把握自己的命运。直到，那个平安夜的到来。<br>
+                                一位贵族小姐带着自己的猎犬走在街头，她嫉妒佩姬的美貌，派出猎犬撕咬她。为了保护妹妹，雷蒙德被猎犬咬伤了九十多处，却不曾哭喊一声，他说他是哥哥，理应承担一切。<br>
+                                奄奄一息时，一位富商从看热闹的冷漠人群中走出，救下了雷蒙德。<br>
+                                而雷蒙德不知道的是，为了救回他，妹妹主动走向了那个名为A组织的地狱。<br>
+                                富商帮雷蒙德缝合了九十多处伤口，却用他做了九十多场基因实验。在手术刀与药物的反复折磨下，雷蒙德已经对痛苦麻木。他与某条猎犬的基因产生了融合，成为了“野兽”——不仅能够快速愈合伤口，更有着无人能及的强大速度、咬合力和爆发力。<br>
+                                于是，富商将他送到了斗犬宴。在那座权力和金钱筑成的小岛上，雷蒙德为富商赚取了大量的资金。而代价是，精神和身体的双双摧残。<br>
+                                雷蒙德越狱出逃了，惊慌失措的小狗遇到了心向光明的执法者。<br>
+                                “别怕，我也曾有一条你这样的小狗。”<br>
+                                在艾琳的保护和引导下下，雷蒙德复仇烈焰被熄灭，<br>
+                                主动成为了艾琳的“困兽”。他利用自己的能力帮助艾琳侦破案件、追逐梦想，而艾琳则帮助他调查妹妹佩姬的下落。可二人最终暴露了行踪，被A组织铲除。苏为艾琳策划了一场爆炸，而雷蒙德则被陷害入狱，最终遭到枪决。<br>
+                                惊魂火车即将进站，四周绿雾弥漫。一头野兽的黑影正在铁轨间狂奔四窜，异常躁动——他已经等不及，撕碎点什么了！<br>
+                                核心角色：富商 贵族-多萝西娅 魔警-艾琳 冥蛇-佩姬 科学家-伊万德 A组织
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 追捕者-冥蛇 -->
+                <div class="vertical-item">
+                    <img class="vertical-img2" src="/EggyParty/ZBZ/ms_pj.png" alt="冥蛇——佩姬">
+                    <div class="vertical-info">
+                        <div class="card-name">冥蛇——佩姬</div>
+                        <div class="vertical-subtitle">别名：复仇之蛇 外号：长虫</div>
+                        <div class="card-desc">
+                            佩姬与雷蒙德出身绝命镇贫苦家庭，父母暴虐，逼迫二人偷窃、抢夺。雷蒙德主动承担所有痛苦，将金币全部交给妹妹，发誓要让她“光鲜亮丽地长大”。<br>
+                            十年前，贵族多萝西娅携猎犬巡街，雷蒙德觊觎其钱袋却因伤势行动艰难。佩姬为护兄上前兜售织布，反被猎犬察觉动静。雷蒙德为保护佩姬，被猎犬咬伤九十多处，多萝西娅却傲慢离去，路人更是哄抢金币，只留兄妹二人无助在场。<br>
+                            为救哥哥，佩姬向众人编造“英雄护妹、恶女作恶”的故事博取同情。最终富商提出诱惑条件——认其为女儿，便救治雷蒙德。<br>
+                            富商将佩姬送往教堂培养成神职人员，利用绝命镇“冥蛇象征救赎与惩恶扬善”的信仰，让她为A组织“家人”（猎人、爆破师等罪犯）忏悔赎罪。<br>
+                            她每完成一次祈祷，富商就为雷蒙德注射一针剂，实则是致命的试验药剂（佩姬祈祷九十次，雷蒙德便受九十针折磨，编号A-574）。<br>
+                            佩姬虔诚祈祷却毫无回应，偶然得知实验品A-574与自己相貌相似，才彻底识破富商的骗局。<br>
+                            佩姬削尖烛台、深夜潜入实验室，打碎培养皿救出雷蒙德，并在他的绷带中留下谎言，隐瞒真相。<br>
+                            她返回教堂继续扮演“富商女儿”，却再也无法与哥哥相见。偶遇同为实验品的小女孩海伦娜，佩姬动了恻隐之心，将其藏起、伪装成唱诗班男孩，命名为“海伦娜”。<br>
+                            目睹火车站的人口买卖，佩姬意识到A组织的滔天罪行，内心陷入挣扎——一边是哥哥的安危，一边是无数孩子的苦难，她向冥蛇反复祈愿，神明却始终沉默。<br>
+                            佩姬前往警署申诉A组织罪行，却遭遇警长沉默（魔警艾琳被炸死、火车站人口买卖等均被漠视），高呼“沉默，即帮凶！”<br>
+                            她联合报童米隆收集证据、走访家庭，最终呈上法庭。却不料米隆被富商收买，掉包证据并反咬一口，警长也诬陷她有诈骗前科，民众被煽动，将她斥为“绑带怪物的妹妹，社会危害”。<br>
+                            庭审中，佩姬以海伦娜为底牌揭露真相，海伦娜却因恐惧富商翻供诬陷佩姬虐待。<br>
+                            佩姬败诉，被冠以诽谤、恶意诉讼罪名，关进曾盛放雷蒙德的培养皿。富商将毒蛇与培养皿连接，让她承受与哥哥相同的实验痛苦。<br>
+                            濒死之际，绿雾回应：“与其向神明祈祷，不如成为神明本身。” 佩姬进化出毒牙与蛇身，冲破管道溺毙，以冥蛇形态复活。<br>
+                            佩姬附身在冥蛇玩偶上，降临绝命镇执行审判，她不再是救赎的冥蛇，而是堕落、枷锁、以暴制暴的追捕者<br>
+                            核心角色：科学家-伊万德 贵族-多萝西娅 困兽-雷蒙德 魔警-艾琳 A组织
+                        </div>
+                    </div>
+                </div>
+                <!-- 追捕者-丧心护士 -->
+                <div class="vertical-item">
+                    <img class="vertical-img2" src="/EggyParty/ZBZ/hs_hs.png" alt="丧心护士——海瑟">
+                    <div class="vertical-info">
+                        <div class="card-name">丧心护士——海瑟</div>
+                        <div class="vertical-subtitle">别名：护士 外号：针灸师</div>
+                        <div class="card-desc">
+                            海瑟是伊万德的第572个基因实验品，残酷的实验让她的记忆系统彻底受损，每天醒来都会忘记前一日的一切，沦为任人摆布的基因傀儡。因失去利用价值，她被丢弃进大海的尸堆，本应就此消亡，却因一丝微弱的生机，被途经的四大海妖发现。<br>
+                            世人眼中无恶不作的四大海妖——船长歌萝佩、水鬼伊文、黑拳瓦格纳、灵媒羲，成了海瑟的家人。他们因被伊万德注射半成品药剂，终生承受骨髓蚀骨的痛苦，而海瑟的血液中藏有特殊抗体，能大幅缓解这份剧痛。<br>
+                            天生通感的海瑟，能清晰感知到家人的痛苦：瓦格纳的拳骨钝痛、伊文的伤口尖刺痛、灵媒羲的灼烧痛、船长歌萝佩如黑洞漩涡般的绞痛。为了让家人好过，她一次次撕碎自己的身体抽取血液，用自我牺牲换家人的片刻安宁，而这份极致的痛苦，让她的遗忘症愈发严重。<br>
+                            海瑟靠着写日记拼命记住家人，船长歌萝佩待她如女，瓦格纳护她如妹，冰冷的海妖号，成了她唯一的家。<br>
+                            伊万德发现海瑟的血液抗体能逆转自己的生物改造成果，为了毁掉这唯一的“解药”，他以解药、财富、自由为诱饵，逼迫海妖们交出海瑟，否则便引爆所有实验体的毒素，让海妖们彻底消亡。<br>
+                            一边是唾手可得的解脱，一边是视如己出的海瑟，四大海妖最终选择以命护崽：“想要海瑟的命，先踏过我们的尸体。”<br>
+                            海妖号与伊万德的势力展开死战，为了保护海瑟，四大海妖相继陨落：船长歌萝佩与船同归于尽，水鬼伊文葬身鱼腹，黑拳瓦格纳被炸断双手烈火焚身，灵媒羲遭天雷吞噬。<br>
+                            临死前，他们为了让海瑟好好活下去，故意撕碎她的日记并篡改残页内容，将自己描绘成抽她血、害她的恶人，让她带着“仇恨”而非思念活下去。<br>
+                            海瑟在漫天火海中醒来，记忆再次清零，只剩身上四道对应四位家人的伤痕，和一本被篡改的残缺日记，她误以为自己是被海妖们迫害的受害者。<br>
+                            绿雾笼罩绝命镇，感知到海瑟的痛苦与执念，与其完成交易，让她重获部分记忆，以丧心护士的形态复活为追捕者。<br>
+                            复活后的海瑟，带着通感的痛苦与对家人的模糊执念，操控痛楚领域与幻影，用针筒和血线收割一切。她的技能皆源于过往的经历：痛楚领域复刻海妖们的蚀骨之痛，血清相位的幻影是她对“记住家人”的执念，而追踪血迹的被动，是她从未停止寻找家人的痕迹。<br>
+                            她的复仇，既是对伊万德的清算，也是在痛苦的遗忘中，试图抓住那些关于“家人”的、转瞬即逝的记忆碎片。<br>
+                            核心角色：船长-歌萝佩 水鬼-伊文 黑拳-瓦格纳 灵媒-羲 科学家-伊万德 A组织
+                        </div>
+                    </div>
+                </div>
+                <!-- 追捕者-血衣教师 -->
+                <div class="vertical-item">
+                    <img class="vertical-img2" src="/EggyParty/ZBZ/js_lw.png" alt="血衣教师——礼温">
+                    <div class="vertical-info">
+                        <div class="card-name">血衣教师——礼温</div>
+                        <div class="vertical-subtitle">别名：正义的老师 外号：大扑棱蛾子</div>
+                        <div class="card-desc">
+                            礼温天生患有罕见的卟啉症，触碰到阳光便会被严重烫伤，这份特殊症状与雾月教主蓝慈一模一样。蓝慈称这是“月神的烙印”，将礼温收为爱徒，倾囊相授教派知识，礼温也成了雾月教派最受期待的继承者，被委以讲师重任——向苦难民众传授教典、收缴祈福的承月券。<br>
+                            彼时的礼温坚信，老师蓝慈能带领雾月教派拯救世间疾苦，自己的每一次讲道、每一次祈福，都是在为世人寻求救赎。<br>
+                            在担任讲师的日子里，礼温亲眼目睹了雾月教派的虚伪与残暴：抵押农田救子的母亲惨死于废井、指控神职人员的夫妻被钉上城墙，而对这一切，教主蓝慈始终无动于衷，教派所谓的“救赎”，不过是压榨底层民众的幌子。<br>
+                            他终于明白，雾月王城的三大奇迹是谎言，月神的救赎是骗局，自己多年来的坚守，不过是为邪恶推波助澜。心死的礼温不再盲从，开始秘密组织地下集会，联合志同道合者研究《月之圣典》的悖论，决心解开王城奇迹的真相，让被掩盖的真理重见天日。<br>
+                            礼温的追寻之路，并非孤身一人，五名各有遭遇的追随者成了他的学生，亦是他追寻真理的战友<br>
+                            礼温以师者身份守护着学生，教他们冲破幻象、追寻真理，饥荒时他借旧物相赠，困境中他以言语鼓励，师生六人，成了黑暗雾月中唯一的光。<br>
+                            礼温的地下集会终究被雾月教派察觉，蓝慈为维护教派统治，彻底撕下师徒温情的面具，将礼温定为“渎神的异教徒”。礼温被抓捕后，教派对其施以极致折磨：行刑官备好棺材欲将其处决，炼金师想将他铸成鎏金雕像，吟游诗人则编造谣言，将他污蔑成狡诈、残暴、伪善的邪祟。<br>
+                            而亲手将礼温送上绝路的，正是他敬爱的老师蓝慈。为了拯救礼温，五名学生拼死反抗，却终究寡不敌众，相继惨死在教派的屠刀之下，只留下五座衣冠冢，见证这场以真理为名的牺牲。<br>
+                            礼温与学生们用生命，撕开了雾月教派谎言的一角，让真理的微光，照进了被蒙蔽的世间。<br>
+                            礼温的身躯随烈火消逝，但对真理的执念与对教派的恨意，让他在诅咒中得以留存。当绿雾笼罩绝命镇，这份执念与绿雾相融，礼温以血衣教师的形态复生，成为逃出惊魂夜的追捕者。<br>
+                            核心角色：主教-蓝慈 雾月教派
+                        </div>
+                    </div>
+                </div>
+                <!-- 追捕者-影爪 -->
+                <div class="vertical-item">
+                    <img class="vertical-img2" src="/EggyParty/ZBZ/yz_fdy.png" alt="影爪-梵蒂娅">
+                    <div class="vertical-info">
+                        <div class="card-name">影爪-梵蒂娅</div>
+                        <div class="vertical-subtitle">别名：怪盗梵蒂娅 外号：猫女</div>
+                        <div class="card-desc">
+                            梵蒂娅是雾月教派主教蓝慈的私生女，自幼被寄养在雾月王城的贫民窟，靠着邻里的接济长大。她生性柔软，总把热面包分给流浪的小动物，对未来抱有朴素的期盼，只想让身边的人都能安稳度日。<br>
+                            黑死病席卷王城，底层百姓接连倒下，婶婶、阿婆等亲人相继离世，连尸骨都被教会草草焚尽。蓝慈站在高台上散布谎言，宣称集齐七颗月神之心，便能获得神的宽恕、治愈疫病。梵蒂娅明知这大概率是骗局，却为了给贫民窟争一线生机，毅然化身怪盗，凭借敏捷的身手穿梭于王城屋檐，盗取贵族金库中的宝石。<br>
+                            盗取第三颗宝石时，她捡到了流浪小猫蒂亚。蒂亚曾是礼温学生的伙伴，被藏在草丛中幸存，一人一猫从此相依为命，成了黑暗里唯一的温暖。梵蒂娅踩着月光潜行，蒂亚为她引路探险，她们一同跨越险阻，慢慢集齐了六颗月神之心。<br>
+                            就在追寻第七颗宝石时，蒂亚为护宝石惨遭毒手，死在了梵蒂娅面前。失去唯一伙伴的梵蒂娅悲痛欲绝，却仍抱着对父亲的最后信任，带着集齐的七颗宝石找到蓝慈。她满心以为能终结苦难，却迎来最残酷的背叛——蓝慈坦言，月神之心是复活禁忌魔物的祭品，她自始至终，只是父亲实现野心的一枚棋子。<br>
+                            暴怒的蓝慈夺走梵蒂娅的双眼，将她残忍杀害，试图掩埋真相。梵蒂娅在绝望中死去，可她对正义的执念、对伙伴的思念、对背叛的恨意并未消散。绿雾席卷绝命镇，唤醒了这位含恨而终的怪盗，她以影爪之名重生，获得了暗影潜行、飞索突进、攀爬飞跃的能力，黑猫般的形态正是她与蒂亚灵魂相融的证明。<br>
+                            复生后的梵蒂娅，不再是轻信谎言的少女。她穿梭于阴影之中，以利爪为刃、以暗影为翼，向蓝慈与所有虚伪的权贵展开复仇。她要撕开雾月教派的伪善面具，让真相大白于天下，即便牺牲注定被遗忘，也要在永夜中高举火把，把反抗的种子种进每个人心里。<br>
+                            他们夺去了她的双眼，却夺不走她照亮世界的决心；他们毁掉了她的一切，却让她化作永夜中最锋利的影爪，以月光为供奉，以复仇为信仰，在绝命镇奏响属于自己的正义悲歌。<br>
+                            核心角色：主教-蓝慈 雾月教派 血衣教师-礼温 学生-生光
+                        </div>
+                    </div>
+                </div>
+                <!-- 追捕者-转校生 -->
+                <div class="vertical-item">
+                    <img class="vertical-img2" src="/EggyParty/ZBZ/zxs_tls.png" alt="转校生-桃乐丝">
+                    <div class="vertical-info">
+                        <div class="card-name">转校生-桃乐丝</div>
+                        <div class="vertical-subtitle">别名：转校生 外号：兔女</div>
+                        <div class="card-desc">
+                            桃乐丝天生白发，天生异于常人的外表让她在人群中格外显眼，也因此常被视为“异类”。但她并不在意这些目光，因为她有一位最珍视的伙伴——玩偶兔子小姐。<br>
+                            兔子小姐不是普通的玩具，它是桃乐丝童年唯一的慰藉，是她表达情感、寻求安全感的对象。对桃乐丝而言，兔子小姐是朋友，是屏障，也是她在冰冷世界里唯一的温度。<br>
+                            进入雾月学院的第一天，桃乐丝就敏锐地察觉到：这里不是纯粹的学府，而是赤裸裸的权力角斗场。<br>
+                            学院里等级森严，家族姓氏就是每个人的底气和护身符。出身顶级贵族的学生高高在上，视底层平民为“贱民”，而新兴贵族的后代，更是成了传统贵族的眼中钉。<br>
+                            一次路过洗衣房，桃乐丝听到了刺耳的嘲讽。她看见新生伊拉拉蜷缩在地上，银色的家族徽章被三位漂亮却恶毒的女生——美罗、达莉亚、梅，按在洗衣剂的泡沫里反复碾踩。<br>
+                            这三位女生都是顶级贵族的千金，最擅长恃强凌弱。她们讥讽伊拉拉是“二流货色”，嘲笑其家族是“抢饭碗的暴发户”。<br>
+                            伊拉拉因家族从底层跃升为新贵族，触犯了传统贵族的利益，本就备受排挤，如今连竞选学生会长的想法，都彻底惹怒了手握实权的美罗。<br>
+                            桃乐丝见不得人被这样肆意践踏，没有丝毫犹豫，抄起旁边的洗衣板砸向施暴者，逼退了美罗一行人。<br>
+                            她递上干毛巾让伊拉拉冷敷，温柔地安慰她，却没想到，回到宿舍才发现——伊拉拉就是自己的新室友。两人从此同住一个屋檐下，成了彼此在这所冷酷学院中唯一的依靠。<br>
+                            成为室友后，桃乐丝亲眼目睹了学院的黑暗：贵族仗势欺人，平民敢怒不敢言。她决定用自己的方式保护弱者，而不是坐视不公蔓延。<br>
+                            她学会了用冷静和智慧对抗恶意。<br>
+                            桃乐丝常对受伤害的人说：“不要怕，不要低头。那些侮辱和恶意，都不能定义真正的你们。”<br>
+                            为了改变学院的阶级固化，桃乐丝与伊拉拉约定，要以竞选学生会长为契机，争取平民学生的权益。<br>
+                            竞选演讲那天，礼堂座无虚席。伊拉拉从最初的紧张颤抖，逐渐变得坚定洪亮，台下的平民们为她鼓掌呐喊，眼中满是期待。<br>
+                            可就在演讲进行到一半时，美罗发动了恶毒的偷袭。<br>
+                            她泼上红色颜料弄脏演讲稿，播放恶意剪辑的“内部录音”，用流言蜚语和羞辱性的玩笑彻底击溃伊拉拉的心理防线。<br>
+                            在一片哄笑和喧嚣中，伊拉拉脸色惨白，狼狈冲下台。最终，美罗凭借家族势力和阴谋，内定夺走了会长之位。<br>
+                            伊拉拉的希望彻底破灭，在绝望、愤怒和不甘中，她彻底黑化，从渴望光明的优等生变成了冷酷的“黑羊”，昔日的同伴从此分道扬镳。<br>
+                            绿雾席卷绝命镇，将所有被压迫、被背叛、被遗忘者的灵魂唤醒。<br>
+                            桃乐丝的灵魂与兔子小姐相融，复活为追捕者·转校生。
+                            核心角色：学生会长-伊拉拉
+                        </div>
+                    </div>
+                </div>
+                <!-- 追捕者-贝琳达 -->
+                <div class="vertical-item">
+                    <img class="vertical-img2" src="/EggyParty/ZBZ/hznl_bld.png" alt="画中女郎-贝琳达">
+                    <div class="vertical-info">
+                        <div class="card-name">画中女郎-贝琳达</div>
+                        <div class="vertical-subtitle">别名：画中女郎 外号：画中女郎</div>
+                        <div class="card-desc">
+                            她曾是岛上顶尖的画家，出身于伯爵世家。在一次演出中，她爱上了一位名叫金发的演员。为了与他结婚，贝琳达不惜与父亲决裂，嫁给了当时家境窘迫的金发。<br>
+                            然而，这份爱情却为她的家庭带来了灭顶之灾。<br>
+                            贝琳达的美貌和魅力引来嫉妒。一群男人因爱生恨，在一次演出中设计陷害，导致她的丈夫金发不幸身亡。<br>
+                            丈夫死后，小镇上流言四起。人们污蔑贝琳达是不检点的寡妇，甚至说她那对可爱的双生女儿是野种。<br>
+                            在父亲死后，她的两个女儿也饱受欺凌，最终不幸夭折。<br>
+                            心力交瘁的贝琳达在一次作画时精神恍惚，失足摔入了剧毒的颜料池中。<br>
+                            肉体的死亡并不是终结。她的灵魂被永远封印在了自己的画作里，化身为“画中女郎”。后来，在绿雾的帮助下，她从画中“复活”，开始向那些伤害她家人的恶人复仇。<br>
+                            核心角色：金发 双生怨灵
+                        </div>
+                    </div>
+                </div>
+                <!-- 追捕者- -->
+            </div>
+        </div>
+    </div>
+    <!-- 超燃竞技场 -->
+    <div class="content" id="arena">
+        <div class="arena-grid">
+            <!-- 角色1：蛋小蓝 -->
+            <div class="arena-card">
+                <img class="arena-img" src="/EggyParty/ARENA/EGGY_BLUE.PNG" alt="蛋小蓝">
+                <div class="arena-info">
+                    <div class="arena-name">蛋小蓝</div>
+                </div>
+            </div>
+
+            <!-- 角色2：蛋小粉 -->
+            <div class="arena-card">
+                <img class="arena-img" src="/EggyParty/ARENA/EGGY_PINK.PNG" alt="蛋小粉">
+                <div class="arena-info">
+                    <div class="arena-name">蛋小粉</div>
+                </div>
+            </div>
+
+            <!-- 角色3：蛋小黑 -->
+            <div class="arena-card">
+                <img class="arena-img" src="/EggyParty/ARENA/EGGY_BLACK.PNG" alt="蛋小黑">
+                <div class="arena-info">
+                    <div class="arena-name">蛋小黑</div>
+                </div>
+            </div>
+
+            <!-- 角色4：蛋小黄 -->
+            <div class="arena-card">
+                <img class="arena-img" src="/EggyParty/ARENA/EGGY_YELLOW.PNG" alt="蛋小黄">
+                <div class="arena-info">
+                    <div class="arena-name">蛋小黄</div>
+                </div>
+            </div>
+
+            <!-- 角色5：蛋小绿 -->
+            <div class="arena-card">
+                <img class="arena-img" src="/EggyParty/ARENA/EGGY_GREEN.PNG" alt="蛋小绿">
+                <div class="arena-info">
+                    <div class="arena-name">蛋小绿</div>
+                </div>
+            </div>
+
+            <!-- 角色6：蛋小红 -->
+            <div class="arena-card">
+                <img class="arena-img" src="/EggyParty/ARENA/EGGY_RED.PNG" alt="蛋小红">
+                <div class="arena-info">
+                    <div class="arena-name">蛋小红</div>
+                </div>
+            </div>
+
+            <!-- 角色6：魔鬼蛋 -->
+            <div class="arena-card">
+                <img class="arena-img" src="/EggyParty/ARENA/EGGY_MEN.PNG" alt="魔鬼蛋">
+                <div class="arena-info">
+                    <div class="arena-name">魔鬼蛋</div>
+                </div>
+            </div>
+
+            <!-- 角色7：仔仔熊 -->
+            <div class="arena-card">
+                <img class="arena-img" src="/EggyParty/ARENA/ZAIZAI_BEAR.PNG" alt="仔仔熊">
+                <div class="arena-info">
+                    <div class="arena-name">仔仔熊</div>
+                </div>
+            </div>
+
+            <!-- 角色8：失心熊 -->
+            <div class="arena-card">
+                <img class="arena-img" src="/EggyParty/ARENA/SHIXIN_BEAR.PNG" alt="失心熊">
+                <div class="arena-info">
+                    <div class="arena-name">失心熊</div>
+                </div>
+            </div>
+
+            <!-- 角色9：劝学小子 -->
+            <div class="arena-card">
+                <img class="arena-img" src="/EggyParty/ARENA/QUANXUE.PNG" alt="劝学小子">
+                <div class="arena-info">
+                    <div class="arena-name">劝学小子</div>
+                </div>
+            </div>
+
+            <!-- 角色10：淘气丸子 -->
+            <div class="arena-card">
+                <img class="arena-img" src="/EggyParty/ARENA/TAOQI.PNG" alt="淘气丸子">
+                <div class="arena-info">
+                    <div class="arena-name">淘气丸子</div>
+                </div>
+            </div>
+
+            <!-- 角色11：饶舌诗人 -->
+            <div class="arena-card">
+                <img class="arena-img" src="/EggyParty/ARENA/RAPER_RAOSHE.PNG" alt="饶舌诗人">
+                <div class="arena-info">
+                    <div class="arena-name">饶舌诗人</div>
+                </div>
+            </div>
+
+            <!-- 角色12：狸猫大力 -->
+            <div class="arena-card">
+                <img class="arena-img" src="/EggyParty/ARENA/LIMAO.PNG" alt="狸猫大力">
+                <div class="arena-info">
+                    <div class="arena-name">狸猫大力</div>
+                </div>
+            </div>
+
+            <!-- 角色13：DngDong -->
+            <div class="arena-card">
+                <img class="arena-img" src="/EggyParty/ARENA/DONGDONG.PNG" alt="DngDong">
+                <div class="arena-info">
+                    <div class="arena-name">DngDong</div>
+                </div>
+            </div>
+
+            <!-- 角色14：极光女神 -->
+            <div class="arena-card">
+                <img class="arena-img" src="/EggyParty/ARENA/JIGUANG_DIANYI.PNG" alt="极光女神">
+                <div class="arena-info">
+                    <div class="arena-name">极光女神</div>
+                </div>
+            </div>
+
+            <!-- 角色15：仙人掌丘丘 -->
+            <div class="arena-card">
+                <img class="arena-img" src="/EggyParty/ARENA/XRZ_QIUQIU.PNG" alt="仙人掌丘丘">
+                <div class="arena-info">
+                    <div class="arena-name">仙人掌丘丘</div>
+                </div>
+            </div>
+
+            <!-- 角色16：宁红夜 -->
+            <div class="arena-card">
+                <img class="arena-img" src="/EggyParty/ARENA/YJWJ_NHY.PNG" alt="宁红夜">
+                <div class="arena-info">
+                    <div class="arena-name">宁红夜</div>
+                </div>
+            </div>
+
+            <!-- 角色17：袋鼠嘟宝 -->
+            <div class="arena-card">
+                <img class="arena-img" src="/EggyParty/ARENA/DAISHU_DUBAO.PNG" alt="袋鼠嘟宝">
+                <div class="arena-info">
+                    <div class="arena-name">袋鼠嘟宝</div>
+                </div>
+            </div>
+
+            <!-- 角色19：刺猬绷绷 -->
+            <div class="arena-card">
+                <img class="arena-img" src="/EggyParty/ARENA/CIWEI_BENGBENG.PNG" alt="刺猬绷绷">
+                <div class="arena-info">
+                    <div class="arena-name">刺猬绷绷</div>
+                </div>
+            </div>
+
+            <!-- 角色20：玫瑰骑士 -->
+            <div class="arena-card">
+                <img class="arena-img" src="/EggyParty/ARENA/ROSE_QISHI.PNG" alt="玫瑰骑士">
+                <div class="arena-info">
+                    <div class="arena-name">玫瑰骑士</div>
+                </div>
+            </div>
+
+            <!-- 角色21：僵尸博士 -->
+            <div class="arena-card">
+                <img class="arena-img" src="/EggyParty/ARENA/ZOMBOSS.PNG" alt="僵尸博士">
+                <div class="arena-info">
+                    <div class="arena-name">僵尸博士</div>
+                </div>
+            </div>
+
+            <!-- 角色22：青年卢修斯 -->
+            <div class="arena-card">
+                <img class="arena-img" src="/EggyParty/ARENA/KUANGGONG_LXS.PNG" alt="青年卢修斯">
+                <div class="arena-info">
+                    <div class="arena-name">青年卢修斯</div>
+                </div>
+            </div>
+
+            <!-- 角色23：木西恩 -->
+            <div class="arena-card">
+                <img class="arena-img" src="/EggyParty/ARENA/DJS_MXEN.PNG" alt="木西恩">
+                <div class="arena-info">
+                    <div class="arena-name">木西恩</div>
+                </div>
+            </div>
+
+            <!-- 角色24：千金竹月 -->
+            <div class="arena-card">
+                <img class="arena-img" src="/EggyParty/ARENA/QIANJIN_ZHUYUE.PNG" alt="千金竹月">
+                <div class="arena-info">
+                    <div class="arena-name">千金竹月</div>
+                </div>
+            </div>
+
+            <!-- 角色25：画中少女 -->
+            <div class="arena-card">
+                <img class="arena-img" src="/EggyParty/ARENA/HZSN_GELEI.PNG" alt="画中少女">
+                <div class="arena-info">
+                    <div class="arena-name">画中少女</div>
+                </div>
+            </div>
+
+            <!-- 角色26：雷霆太奶 -->
+            <div class="arena-card">
+                <img class="arena-img" src="/EggyParty/ARENA/LEITINGTAINAI.PNG" alt="雷霆太奶">
+                <div class="arena-info">
+                    <div class="arena-name">雷霆太奶</div>
+                </div>
+            </div>
+
+            <!-- 角色27：仓鼠米仔 -->
+            <div class="arena-card">
+                <img class="arena-img" src="/EggyParty/ARENA/CS_MIZAI.PNG" alt="仓鼠米仔">
+                <div class="arena-info">
+                    <div class="arena-name">仓鼠米仔</div>
+                </div>
+            </div>
+
+            <!-- 角色28：元气丸子 -->
+            <div class="arena-card">
+                <img class="arena-img" src="/EggyParty/ARENA/YUANQI_WANZI.PNG" alt="元气丸子 ">
+                <div class="arena-info">
+                    <div class="arena-name">元气丸子</div>
+                </div>
+            </div>
+
+            <!-- 角色29：咸鱼蛋 -->
+            <div class="arena-card">
+                <img class="arena-img" src="/EggyParty/ARENA/XIANYU_EGG.PNG" alt="咸鱼蛋">
+                <div class="arena-info">
+                    <div class="arena-name">咸鱼蛋</div>
+                </div>
+            </div>
+
+            <!-- 角色30：汪伦 -->
+            <div class="arena-card">
+                <img class="arena-img" src="/EggyParty/ARENA/WANGLUN.PNG" alt="汪伦">
+                <div class="arena-info">
+                    <div class="arena-name">汪伦</div>
+                </div>
+            </div>
+
+            <!-- 角色31：瑶光星星马 -->
+            <div class="arena-card">
+                <img class="arena-img" src="/EggyParty/ARENA/YGXXM.PNG" alt="瑶光星星马">
+                <div class="arena-info">
+                    <div class="arena-name">瑶光星星马</div>
+                </div>
+            </div>
+
+            <!-- 角色32：游游白柳仙 -->
+            <div class="arena-card">
+                <img class="arena-img" src="/EggyParty/ARENA/YYBLX.PNG" alt="游游白柳仙">
+                <div class="arena-info">
+                    <div class="arena-name">游游白柳仙</div>
+                </div>
+            </div>
+
+            <!-- 角色33：圆圆子 -->
+            <div class="arena-card">
+                <img class="arena-img" src="/EggyParty/ARENA/TANGYUAN.PNG" alt="圆圆子">
+                <div class="arena-info">
+                    <div class="arena-name">圆圆子</div>
+                </div>
+            </div>
+
+            <!-- 角色34：葫芦娃七娃 -->
+            <div class="arena-card">
+                <img class="arena-img" src="/EggyParty/ARENA/HLW_QIWA.PNG" alt="葫芦娃七娃">
+                <div class="arena-info">
+                    <div class="arena-name">葫芦娃七娃</div>
+                </div>
+            </div>
+
+            <!-- 角色35：黑拳瓦格纳 -->
+            <div class="arena-card">
+                <img class="arena-img" src="/EggyParty/ARENA/HQ_WAGENA.PNG" alt="黑拳瓦格纳">
+                <div class="arena-info">
+                    <div class="arena-name">黑拳瓦格纳</div>
+                </div>
+            </div>
+
+            <!-- 角色36：小太阳葵葵 -->
+            <div class="arena-card">
+                <img class="arena-img" src="/EggyParty/ARENA/SUN_KUIKUI.PNG" alt="小太阳葵葵">
+                <div class="arena-info">
+                    <div class="arena-name">小太阳葵葵</div>
+                </div>
+            </div>
+
+            <!-- 角色37：双面教师 -->
+            <div class="arena-card">
+                <img class="arena-img" src="/EggyParty/ARENA/SMJS_LINYE.PNG" alt="双面教师">
+                <div class="arena-info">
+                    <div class="arena-name">双面教师</div>
+                </div>
+            </div>
+
+            <!-- 角色38：小象哆哆 -->
+            <div class="arena-card">
+                <img class="arena-img" src="/EggyParty/ARENA/DUODUO.PNG" alt="小象哆哆">
+                <div class="arena-info">
+                    <div class="arena-name">小象哆哆</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function showTab(id) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+    </script>
+</body>
+
+</html>
